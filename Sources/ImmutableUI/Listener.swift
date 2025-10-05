@@ -16,7 +16,7 @@
 
 import ImmutableData
 
-@MainActor final package class Listener<State, Action, each Dependency, Output> where State : Sendable, Action : Sendable, repeat each Dependency : Sendable, Output : Sendable {
+@MainActor final public class Listener<State, Action, each Dependency, Output> where State : Sendable, Action : Sendable, repeat each Dependency : Sendable, Output : Sendable {
   private var id: AnyHashable?
   private var label: String?
   private var filter: (@Sendable (State, Action) -> Bool)?
@@ -27,7 +27,7 @@ import ImmutableData
   private var listener: AsyncListener<State, Action, repeat each Dependency, Output>?
   private var task: Task<Void, any Error>?
   
-  package init(
+  public init(
     id: some Hashable,
     label: String? = nil,
     filter isIncluded: (@Sendable (State, Action) -> Bool)? = nil,
@@ -41,7 +41,7 @@ import ImmutableData
     self.outputSelector = outputSelector
   }
   
-  package init(
+  public init(
     label: String? = nil,
     filter isIncluded: (@Sendable (State, Action) -> Bool)? = nil,
     dependencySelector: repeat DependencySelector<State, each Dependency>,
@@ -60,14 +60,14 @@ import ImmutableData
 }
 
 extension Listener {
-  package var output: Output {
+  public var output: Output {
     guard let output = self.listener?.output else { fatalError("missing output") }
     return output
   }
 }
 
 extension Listener {
-  package func update(
+  public func update(
     id: some Hashable,
     label: String? = nil,
     filter isIncluded: (@Sendable (State, Action) -> Bool)? = nil,
@@ -87,7 +87,7 @@ extension Listener {
 }
 
 extension Listener {
-  package func update(
+  public func update(
     label: String? = nil,
     filter isIncluded: (@Sendable (State, Action) -> Bool)? = nil,
     dependencySelector: repeat DependencySelector<State, each Dependency>,
@@ -105,7 +105,7 @@ extension Listener {
 }
 
 extension Listener {
-  package func listen(to store: some ImmutableData.Selector<State> & ImmutableData.Streamer<State, Action> & AnyObject) {
+  public func listen(to store: some ImmutableData.Selector<State> & ImmutableData.Streamer<State, Action> & AnyObject) {
     if self.store !== store {
       self.store = store
       

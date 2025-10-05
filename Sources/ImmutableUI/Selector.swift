@@ -15,7 +15,6 @@
 //
 
 import ImmutableData
-import SwiftUI
 
 //  https://github.com/apple/swift-evolution/blob/main/proposals/0423-dynamic-actor-isolation.md
 
@@ -62,6 +61,9 @@ public struct OutputSelector<State, Output>: Sendable where State: Sendable, Out
     self.didChange = didChange
   }
 }
+
+#if canImport(SwiftUI)
+import SwiftUI
 
 /// A dynamic property that selects a slice of the global state of our application.
 ///
@@ -276,3 +278,4 @@ extension Selector {
     self.update()
   }
 }
+#endif

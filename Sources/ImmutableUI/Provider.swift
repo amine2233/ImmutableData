@@ -14,6 +14,7 @@
 //  limitations under the License.
 //
 
+#if canImport(SwiftUI)
 import SwiftUI
 
 /// A component for delivering a store through environment.
@@ -106,3 +107,4 @@ extension Provider: View {
     self.content.environment(self.keyPath, self.store)
   }
 }
+#endif

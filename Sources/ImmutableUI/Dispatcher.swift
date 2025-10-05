@@ -14,6 +14,7 @@
 //  limitations under the License.
 //
 
+#if canImport(SwiftUI)
 import ImmutableData
 import SwiftUI
 
@@ -79,3 +80,4 @@ import SwiftUI
     self.store
   }
 }
+#endif
